@@ -26,7 +26,7 @@ type Stat = {
 const STATS: Stat[] = [
   {
     label: "X FOLLOWERS",
-    to: 5.5,
+    to: 8.5,
     decimals: 1,
     suffix: "K+",
     cn: "X 关注",
@@ -48,7 +48,7 @@ const STATS: Stat[] = [
   },
   {
     label: "STARS",
-    to: 327,
+    to: 341,
     suffix: "★",
     cn: "代表作 Star",
     note: "PI AGENT DESKTOP",
@@ -257,7 +257,7 @@ export const S3Stats: React.FC = () => {
               color: COLORS.muted,
             }}
           >
-            数据截至 2026.10 · X @chasen_liao / GitHub @Chasen-Liao
+            数据截至 2026.11 · X @chasen_liao / GitHub @Chasen-Liao
           </div>
         </FadeUp>
       </div>

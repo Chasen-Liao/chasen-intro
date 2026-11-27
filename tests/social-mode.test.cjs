@@ -24,7 +24,7 @@ test('uses the public X positioning in the social introduction', () => {
     html,
     /我是 Chasen，20 岁，大四实习生，AI 原住民/
   );
-  assert.match(html, /在 X 上主要写三类东西：Pi 和 Agent 工具的实测与冷知识/);
+  assert.match(html, /做过 Agentic RAG 的检索实践。最近主要在维护 Pi Agent Desktop 和 Chasen-Skills/);
 });
 
 test('gives social visitors a direct X call to action', () => {
@@ -38,7 +38,7 @@ test('gives social visitors a direct X call to action', () => {
 test('shows the current public follower count on the X contact card', () => {
   assert.match(
     html,
-    /@chasen_liao <em data-x-followers="5592">5\.5k followers · build log<\/em>/
+    /@chasen_liao <em data-x-followers="8500">8\.5k followers · build log<\/em>/
   );
 });
 

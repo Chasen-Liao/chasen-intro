@@ -157,7 +157,7 @@ export const S6Follow: React.FC = () => {
                   color: COLORS.accent,
                 }}
               >
-                <AnimatedNumber to={5.5} start={72} decimals={1} suffix="K" />
+                <AnimatedNumber to={8.5} start={72} decimals={1} suffix="K" />
               </div>
               <div
                 style={{
