@@ -1,0 +1,67 @@
+@font-face{font-family:Archivo;src:url(archivo.woff2);font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;color:#39223e;background:radial-gradient(ellipse at 71% 50%,#ffdfad,transparent 55%),linear-gradient(132deg,#fff1dc 16%,#ffcdb5 60%,#d8abd3);min-height:100svh;display:flex;flex-direction:column;font:16px Archivo,Arial,system-ui,sans-serif;--pop:#b33c25}
+button,a{cursor:pointer;color:inherit;font:inherit;text-decoration:none;border:none;padding:0;background:none}
+button:hover,a:hover{color:var(--pop)}
+header,footer,nav,header a{display:flex;align-items:center;justify-content:space-between}
+header,footer{padding:0 5vw;position:relative;z-index:1}
+header{height:88px;font-size:20px;letter-spacing:-.6px;font-weight:700}
+header img{border-radius:50%;width:40px;margin-right:12px;border:2px solid white}
+nav{font-weight:500;font-size:15px;gap:28px}
+nav button:last-child{background:#39223e;color:#fff1db;padding:11px 22px;border-radius:30px}
+nav button:last-child:hover{background:var(--pop);color:white}
+main{flex:1;position:relative;min-height:570px;display:flex;flex-direction:column;justify-content:center;padding:0 5vw;gap:44px}
+small{font:bold 12px Archivo,sans-serif;letter-spacing:1.7px;color:var(--pop)}
+h1{font-weight:850;letter-spacing:-.062em;font-size:min(6.85vw,13vh);line-height:.9;margin:22px 0 26px -.055em}
+h1 span{color:#ef5633}
+p{line-height:1.8;margin:0;font-size:clamp(15px,1.23vw,21px)}
+.menu{display:grid;gap:15px;justify-items:start}
+.menu button{display:flex;align-items:center;gap:14px;font-weight:600}
+b,.pin{font:700 13px Archivo,sans-serif;border-radius:50%;display:grid;place-items:center}
+b{width:34px;height:34px;border:1px solid #46224070}
+button:hover b,.menu button.active b{background:#39223e;color:white}
+#room{position:absolute;inset:-4% 0 -4% 35%;user-select:none}
+canvas,#fallback{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+#fallback{object-fit:contain;cursor:default}
+canvas:active{cursor:grabbing}
+.pin{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;background:#fff6df;border:2px solid white;box-shadow:0 0 0 6px #fff9,0 4px 20px #40072644}
+.pin:before{content:'';position:absolute;inset:-6px}
+.pin:hover,.pin.active{color:white;background:var(--pop)}
+footer{height:72px;font-size:14px}
+footer small{color:inherit}
+dialog{margin:auto auto auto 5vw;border:0;border-radius:24px;padding:36px;color:inherit;background:#fff2dd;width:min(420px,90vw);max-height:90svh;box-shadow:0 20px 80px #42143d33}
+dialog::backdrop{background:#32162e33}
+#close{position:absolute;top:16px;right:20px;font-size:28px;width:44px;height:44px}
+h2{font-size:34px;letter-spacing:-1px;margin:16px 0 24px}
+#content a{display:flex;align-items:baseline;border-top:1px solid #39112833;padding:14px 0;line-height:1.5}
+#content a:after{content:'↗';margin-left:auto;padding-left:8px}
+#content img{border-radius:18px}
+#content p{margin:15px 0 24px;font-size:16px}
+em{font-size:13px;margin-left:10px;font-style:normal}
+@media(max-width:850px){
+ header{height:66px;font-size:16px}header img{width:32px;margin-right:6px}nav{gap:14px;font-size:13px}nav button:last-child{padding:8px 14px}
+ main{gap:12px;min-height:0;padding:16px 0;justify-content:space-evenly}
+ section{text-align:center}h1 br,p br{display:none}
+ h1{font-size:10.7vw;margin:14px auto}
+ p{font-size:13px}small{font-size:10px}
+ #room{position:relative;inset:auto;width:100%;height:min(98vw,55svh);min-height:280px}
+ .menu{display:flex;justify-content:space-evenly;gap:2px}.menu button{font-size:13px;flex-direction:column;gap:8px}
+ footer{justify-content:center;height:48px}footer small{display:none}
+ dialog{margin:auto;padding:28px}
+}
+body.night{background:radial-gradient(ellipse at 70% 50%,#854a79,transparent 55%),linear-gradient(135deg,#1a1938,#463268);color:#fff1db;--pop:#ffae70}
+.night b{border-color:#fff8}
+.night .pin,.night dialog{color:#39223e}
+.night nav button:last-child,.night button:hover b{color:#39223e;background:#ffbf7a}
+.night dialog small,.night dialog a:hover{color:#b33c25}
+@media(max-width:850px){
+ .pin{width:28px;height:28px;box-shadow:0 0 0 4px #fff9;font-size:12px}
+ nav{gap:12px}
+}
+@media(max-width:410px){
+ nav{gap:9px;font-size:12px}
+ nav button:last-child{padding:8px 11px}
+ header{font-size:15px}
+ header img{width:26px}
+}
+@media(max-width:360px){header img{display:none}}
