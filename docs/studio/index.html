@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg">
+<meta name="description" content="来 Chasen 的 3D 工作室，逛逛 AI Agent 项目、Pi 编程笔记与个人作品。">
+<title>Chasen’s Studio · 互动工作室</title>
+<link rel="stylesheet" href="studio.css">
+<header>
+  <a href="../../index.html"><img src="../../assets/chasen-avatar-smile-480.webp" alt=""> Chasen Liao</a>
+  <nav><button hidden id="lamp" aria-pressed="false">点亮台灯</button><a href="../../works.html">全部作品 ↗</a><button data-open="contact">联系我</button></nav>
+</header>
+<main>
+  <section>
+    <small>GUANGZHOU &nbsp; / &nbsp; AI BUILDER</small>
+    <h1>Chasen’s<br> Studio<span>.</span></h1>
+    <p>欢迎来我的工作室。<br>点电脑看项目，翻书架读文章。</p>
+  </section>
+  <div id="room" aria-label="互动工作室">
+    <img id="fallback" src="room.webp" alt="夕阳下的工作室，有书架、电脑和戴耳机的 Chasen">
+    <div id="pins"></div>
+    <div id="symbols" aria-hidden="true"></div>
+  </div>
+  <noscript><a href="../../index.html#about">回到个人主页查看介绍和项目 →</a></noscript>
+  <div class="menu">
+    <button data-open="work"><b>01</b>电脑 · 项目</button>
+    <button data-open="notes"><b>02</b>书架 · 文章</button>
+    <button data-open="about"><b>03</b>角色 · 关于我</button>
+    <div class="toys">
+      <button id="pet" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10 3 3l7 4h4l7-4-1 7c6 14-22 14-16 0Z"/><path d="M8 12v1m8-1v1m-5 2 1 1 1-1"/></svg>
+        摸摸猫
+      </button>
+      <button id="music" hidden aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V6l11-3v12M9 10l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg>
+        <span>播放音乐</span>
+      </button>
+    </div>
+  </div>
+</main>
+<footer>
+  <a class="orbit" href="../orbit/index.html">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="12" ry="3" transform="rotate(-32 12 12)"/>
+    </svg>
+    探索项目轨道
+  </a>
+  <div id="controls" hidden><span>↔　拖动旋转</span><button id="reset">复位视角</button></div>
+</footer>
+<dialog aria-labelledby="title">
+  <button id="close" aria-label="关闭">×</button>
+  <small>CHASEN’S STUDIO</small>
+  <h2 id="title"></h2>
+  <div id="content"></div>
+</dialog>
+<template id="work">
+  <a href="https://chasen-liao.github.io/pi-agent-desktop/">Pi Agent Desktop <em>桌面客户端</em></a>
+  <a href="https://pi-visualizer-lemon.vercel.app/">Pi Visualizer <em>交互教程</em></a>
+  <a href="https://github.com/Chasen-Liao/resume-skills">Resume Skills <em>简历生成</em></a>
+  <a href="https://github.com/Chasen-Liao/Chasen-Skills">Chasen-Skills <em>个人技能集合</em></a>
+  <a href="https://github.com/Chasen-Liao/grokbot-and-pi">GAP <em>连接 Grok Bot 与 Pi</em></a>
+  <a href="https://github.com/Chasen-Liao/Everything-claude-code-Doc">Everything Claude Code 中文指南</a>
+  <a href="https://github.com/Chasen-Liao/pi-auto-compact">pi-auto-compact <em>自动压缩对话</em></a>
+  <a href="../../works.html">全部项目与站点</a>
+</template>
+<template id="notes">
+  <a href="https://x.com/chasen_liao/status/2109081301819310578">万字总结：成为 Agent 工程师的学习线路</a>
+  <a href="https://x.com/chasen_liao/status/2092963119337476137">从放弃 Claude Code 到用 Pi 搭自己的 Coding Harness</a>
+  <a href="https://x.com/chasen_liao/status/2103143900051575167">学 Agent 最好的方式就是去玩 Pi</a>
+  <a href="https://chasen-clog.cc.cd/">读我的博客 Chasen Clog</a>
+</template>
+<template id="about">
+  <a class="figure" href="figure.png" target="_blank" rel="noopener" aria-label="查看 Chasen 手办原图"><img src="figure.png" width="228" height="228" alt="戴着白色耳机，坐在粉色圆凳上的 Chasen"></a>
+  <p>我是廖长升，在广东财经大学读计算机科学。我做过 Agentic RAG 的检索实践，现在维护 Pi 桌面客户端和一组 Agent Skills，也在探索 AI 产品经理的工作。</p>
+  <a href="../../index.html#about">更多个人经历</a>
+  <a href="https://x.com/chasen_liao">在 X 上关注我</a>
+</template>
+<template id="contact">
+  <a href="mailto:2558891266@qq.com">2558891266@qq.com</a>
+  <a href="https://github.com/Chasen-Liao">GitHub</a>
+  <a href="https://x.com/chasen_liao">X · @chasen_liao</a>
+  <a href="../../index.html#contact">其他联系方式</a>
+</template>
+<script src="three.min.js"></script>
+<script src="interactions.js"></script>
+<script src="chasen.js"></script>
+<script src="studio.js"></script>
+</html>
