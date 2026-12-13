@@ -18,11 +18,13 @@ function buildChasen({T,scene,ball,group,tube,mesh,sphere}){
     mesh(person,new T.TorusGeometry(.68,.046,8,52),rose,0,y,0).rotation.x=Math.PI/2;
   }
   const body=group(person,0,.76,0);
-  const head=group(body,0,1.64,.05);
+  const head=group(body,0,1.59,.05);
+  head.scale.setScalar(.91);
+  tube(body,skin,0,1.04,0,.206,.48);
   head.rotation.order='YXZ';
 
   ball(body,white,0,.47,0,.56,.65,.46);
-  ball(body,rose,0,.44,.126,.402,.54,.406);
+  ball(body,rose,0,.49,.139,.402,.56,.406);
   ball(body,0xe6d6e8,0,.838,-.19,.71,.29,.524);
   const eyes=[],arms=[],feet=[];
   // Paint a dark upper iris and a translucent amber lower rim on the curved lens.
@@ -54,8 +56,19 @@ function buildChasen({T,scene,ball,group,tube,mesh,sphere}){
     shape.computeVertexNormals();
     mesh(head,shape,hairFinish,x,y,z);
   }
-  ball(head,brown,0,.035,-.12,1.046,1.011,.9);
-  ball(head,skin,0,-.086,.177,.971,.857,.82);
+  ball(head,brown,0,.235,-.12,1.046,.911,.9);
+  // Keep the forehead full. Below the cheeks, compress the lower arc
+  // and draw the jaw inward toward a short, softly pointed chin.
+  const face=new T.SphereGeometry(1,64,48);
+  const points=face.attributes.position;
+  for(let i=0;i<points.count;i++){
+    const y=points.getY(i);
+    const lower=Math.max(0,-y);
+    const width=.86*(1-.49*lower**2.6);
+    points.setXYZ(i,points.getX(i)*width,.857*y+.205*lower**2,points.getZ(i)*.82);
+  }
+  face.computeVertexNormals();
+  mesh(head,face,skin,0,-.086,.177);
   ball(head,toffee,0,.504,-.032,1.011,.651,.889);
   for(const s of [-1,1]){
     for(let i=0;i<4;i++){
@@ -82,8 +95,11 @@ function buildChasen({T,scene,ball,group,tube,mesh,sphere}){
       ring.rotation.x=s*.71;
     }
     // Tilt the eye sockets to sit on the rounded cheeks.
-    const eye=group(head,.378*s,-.173,.928);
-    eye.rotation.y=s*.355;
+    const eye=group(head,.369*s,-.173,.902);
+    eye.scale.set(1.07,1.04,1);
+    eye.rotation.order='YXZ';
+    eye.rotation.y=s*.423;
+    eye.rotation.x=.174;
     eye.name=s<0?'left-eye':'right-eye';
     eyes.push(eye);
     ball(eye,ink,0,.018,0,.223,.28,.044);
@@ -98,12 +114,14 @@ function buildChasen({T,scene,ball,group,tube,mesh,sphere}){
     ball(eye,sparkle,.031,-.188,.101,.012);
     ball(eye,ink,s*.131,.222,.019,.019,.087,.023).rotation.z=-s*1.064;
     ball(eye,ink,s*.179,.17,.021,.018,.076,.026).rotation.z=-s*.844;
-    const brow=mesh(head,new T.TorusGeometry(.225,.014,6,20,1.17),brown,s*.391,.061,.852);
+    const brow=mesh(head,new T.TorusGeometry(.225,.014,6,20,1.17),brown,s*.386,.061,.837);
     brow.rotation.y=s*.42;
     brow.rotation.z=.98;
-    const blush=group(head,s*.598,-.38,.759);
-    blush.rotation.y=s*.668;
-    ball(blush,0xffac9c,0,0,0,.124,.061,.029);
+    const blush=group(head,s*.55,-.406,.659);
+    blush.rotation.order='YXZ';
+    blush.rotation.y=s*.781;
+    blush.rotation.x=.521;
+    ball(blush,0xffac9c,0,0,0,.099,.046,.026);
     for(let j=-1;j<=1;j++) ball(blush,0xfa8b7c,j*.052,0,.027,.006,.032,.008).rotation.z=-.42;
     // Hoodie, cuffs and two articulated mitten hands.
     ball(body,white,s*.36,.459,.254,.156,.461,.197).rotation.z=-s*.17;
@@ -111,6 +129,7 @@ function buildChasen({T,scene,ball,group,tube,mesh,sphere}){
     ball(body,white,s*.235,.563,.522,.021,.214,.019).rotation.z=-s*.16;
     ball(body,rose,s*.21,.355,.53,.024,.055,.024);
     ball(body,white,s*.207,.449,.517,.016,.327,.018).rotation.z=-s*.12;
+    ball(body,white,s*.291,.733,.382,.115,.237,.095).rotation.z=-s*.39;
     const arm=group(body,s*.459,.661,.115);
     arm.rotation.order='ZXY';
     arm.rotation.x=-.71;
@@ -164,7 +183,9 @@ function buildChasen({T,scene,ball,group,tube,mesh,sphere}){
   }
   const initial=mesh(body,new T.TorusGeometry(.064,.013,8,24,Math.PI*1.52),mint,.373,.477,.455);
   initial.rotation.z=.75;
-  mesh(head,new T.TorusGeometry(.092,.012,8,20,1.98),0x74372a,0,-.36,.913).rotation.z=3.82;
+  const smile=group(head,0,-.406,.922);
+  smile.rotation.x=.56;
+  mesh(smile,new T.TorusGeometry(.116,.012,8,24,1.85),0x74372a,0,0,0).rotation.z=3.79;
 
   function pose(seconds,look,wave,dance,blink){
     const sway=Math.sin(seconds*2);
@@ -173,7 +194,7 @@ function buildChasen({T,scene,ball,group,tube,mesh,sphere}){
     head.rotation.x=-.46+look.y*.15+.014*sway+.055*dance;
     body.position.y=.76+.021*sway+Math.abs(dance)*.092;
 
-    eyes.forEach(eye=>eye.scale.y=1-.93*blink);
+    eyes.forEach(eye=>eye.scale.y=1.04*(1-.93*blink));
     arms[0].rotation.z=.275-wave*(2.44+.27*Math.sin(seconds*13))-dance*.10;
     arms[0].rotation.x=-.94+wave*.56;
     arms[0].position.x=-.459-wave*.19;
