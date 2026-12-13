@@ -1,0 +1,28 @@
+# Chasen’s Studio
+
+直接用浏览器打开 `index.html`，或者从仓库根目录运行 `python3 -m http.server 8000` 后访问 `/docs/studio/`。页面不需要构建。电脑、书架、角色对应的内容来自 HTML 模板，场景和镜头在 `studio.js` 中绘制。房间海报与页脚都通往 `../orbit/`。
+
+## 验证
+
+从仓库根目录运行 `node --test tests/studio.test.cjs` 检查链接和内容。浏览器中还可以逐项检查以下交互。
+
+- 从首页的两种模式进入工作室，分别用房间物件、编号和菜单打开内容，按 Escape 返回。
+- 在手机上从编号开始横向拖动，确认房间旋转且不打开弹窗。点击复位视角后再轻点编号。
+- 点台灯切换日落和夜景，点墙上的海报进入项目轨道，再从轨道导航返回。
+- 禁用 WebGL 后刷新，确认 `room.webp` 和菜单可用。启用减少动态效果后，镜头直接切换，角色停止眨眼。
+
+## 本地依赖
+
+字体使用 Archivo Latin 变量字重，来源为 `@fontsource-variable/archivo@5.3.1` 的 `files/archivo-latin-wght-normal.woff2`。字体和 Three.js 的许可证在本目录。
+
+如需重新生成 `three.min.js`，在此目录执行以下命令。临时目录里只安装构建需要的依赖。
+
+```sh
+build_dir=$(mktemp -d)
+npm install --prefix "$build_dir" three@0.180.0 esbuild@0.28.2
+cat > "$build_dir/vendor.js" <<'JS'
+export {PointLight,Scene,Group,Mesh,BoxGeometry,SphereGeometry,CylinderGeometry,TorusGeometry,Vector3,OrthographicCamera,WebGLRenderer,MeshStandardMaterial,MeshBasicMaterial,CanvasTexture,SRGBColorSpace,DirectionalLight, HemisphereLight,PCFSoftShadowMap,Raycaster,Vector2, PlaneGeometry} from "three";
+export {RoundedBoxGeometry} from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+JS
+"$build_dir/node_modules/.bin/esbuild" "$build_dir/vendor.js" --bundle --minify --global-name=THREE | sed 's/[[:blank:]]*$//' > three.min.js
+```

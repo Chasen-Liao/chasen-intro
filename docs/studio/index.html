@@ -2,6 +2,8 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg">
+<meta name="description" content="来 Chasen 的 3D 工作室，逛逛 AI Agent 项目、Pi 编程笔记与个人作品。">
 <title>Chasen’s Studio · 互动工作室</title>
 <link rel="stylesheet" href="studio.css">
 <header>
@@ -12,19 +14,28 @@
   <section>
     <small>GUANGZHOU &nbsp; / &nbsp; AI BUILDER</small>
     <h1>Chasen’s<br> Studio<span>.</span></h1>
-    <p>欢迎来我的工作室。<br>点一点房间里的物件，随意逛逛。</p>
+    <p>欢迎来我的工作室。<br>点电脑看项目，翻书架读文章。</p>
   </section>
   <div id="room" aria-label="互动工作室">
     <img id="fallback" src="room.webp" alt="夕阳下的工作室，有书架、电脑和戴耳机的 Chasen">
     <div id="pins"></div>
   </div>
+  <noscript><a href="../../index.html#about">回到个人主页查看介绍和项目 →</a></noscript>
   <div class="menu">
     <button data-open="work"><b>01</b>电脑 · 项目</button>
     <button data-open="notes"><b>02</b>书架 · 文章</button>
     <button data-open="about"><b>03</b>角色 · 关于我</button>
   </div>
 </main>
-<footer><small>CHASEN &nbsp; © &nbsp; STUDIO</small><button id="reset" hidden>↔　拖动旋转　 /　 复位视角</button></footer>
+<footer>
+  <a class="orbit" href="../orbit/index.html">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="12" ry="3" transform="rotate(-32 12 12)"/>
+    </svg>
+    探索项目轨道
+  </a>
+  <div id="controls" hidden><span>↔　拖动旋转</span><button id="reset">复位视角</button></div>
+</footer>
 <dialog aria-labelledby="title">
   <button id="close" aria-label="关闭">×</button>
   <small>CHASEN’S STUDIO</small>
@@ -35,10 +46,10 @@
   <a href="https://chasen-liao.github.io/pi-agent-desktop/">Pi Agent Desktop <em>桌面客户端</em></a>
   <a href="https://pi-visualizer-lemon.vercel.app/">Pi Visualizer <em>交互教程</em></a>
   <a href="https://github.com/Chasen-Liao/resume-skills">Resume Skills <em>简历生成</em></a>
-  <a href="https://github.com/Chasen-Liao/Chasen-Skills">Chasen-Skills</a>
-  <a href="https://github.com/Chasen-Liao/grokbot-and-pi">GAP</a>
+  <a href="https://github.com/Chasen-Liao/Chasen-Skills">Chasen-Skills <em>个人技能集合</em></a>
+  <a href="https://github.com/Chasen-Liao/grokbot-and-pi">GAP <em>连接 Grok Bot 与 Pi</em></a>
   <a href="https://github.com/Chasen-Liao/Everything-claude-code-Doc">Everything Claude Code 中文指南</a>
-  <a href="https://github.com/Chasen-Liao/pi-auto-compact">pi-auto-compact</a>
+  <a href="https://github.com/Chasen-Liao/pi-auto-compact">pi-auto-compact <em>自动压缩对话</em></a>
   <a href="../../works.html">全部项目与站点</a>
 </template>
 <template id="notes">

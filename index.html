@@ -491,6 +491,12 @@
     }
     .hero__cta .btn{flex:1 1 0;height:72px;padding:0 22px;justify-content:center;}
 
+    .hero__studio{
+      display:inline-flex;align-items:center;gap:10px;min-height:44px;
+      margin-top:12px;font-size:15px;font-weight:600;color:var(--accent-ink);
+    }
+    .hero__studio:hover,.hero__studio:focus-visible{text-decoration:underline;text-underline-offset:5px;}
+
     /* 右栏：头像占位区（蓝图风格） */
     .hero__right{position:relative;z-index:1;display:flex;justify-content:flex-start;align-items:flex-start;min-height:100svh;padding:calc(var(--nav-h) + 28px) 0 8vh;}
     .portrait{
@@ -1449,6 +1455,12 @@
             <a class="btn btn--primary" href="https://x.com/chasen_liao" target="_blank" rel="noopener noreferrer">关注 X <span class="arr">→</span></a>
             <a class="btn btn--secondary" href="#work" data-nav="work">浏览构建记录 <span class="arr">→</span></a>
           </div>
+          <a class="hero__studio" href="docs/studio/index.html">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10"/>
+            </svg>
+            进入 3D 工作室 <span aria-hidden="true">→</span>
+          </a>
       </div>
       </div>
       <div class="hero__right" data-reveal>
