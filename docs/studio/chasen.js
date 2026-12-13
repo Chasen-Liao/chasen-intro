@@ -7,7 +7,7 @@ function buildChasen({T,scene,ball,group,tube,mesh,sphere}){
   const sparkle=new T.MeshBasicMaterial({color:0xfff9e7});
   const light=new T.MeshBasicMaterial({color:0x73faff});
   const person=group(scene,1.16,0,.89);
-  person.rotation.y=.32;
+  person.rotation.y=.58;
   for(const x of [-.38,.38])for(const z of [-.36,.36]){
     const leg=tube(person,0xcf9162,x,.348,z,.096,.675,.081);
     leg.rotation.z=x*.42;
@@ -20,11 +20,20 @@ function buildChasen({T,scene,ball,group,tube,mesh,sphere}){
   const body=group(person,0,.76,0);
   const head=group(body,0,1.64,.05);
   head.rotation.order='YXZ';
-  head.rotation.set(-.43,-.09,.24);
+
   ball(body,white,0,.47,0,.56,.65,.46);
   ball(body,rose,0,.44,.126,.402,.54,.406);
   ball(body,0xe6d6e8,0,.838,-.19,.71,.29,.524);
   const eyes=[],arms=[],feet=[];
+  // Paint a dark upper iris and a translucent amber lower rim on the curved lens.
+  const lens=sphere.clone();
+  const shades=lens.attributes.position.clone();
+  for(let i=0;i<shades.count;i++){
+    const t=(1-shades.getY(i))*.5;
+    shades.setXYZ(i,.029+.29*t**3,.009+.089*t**3,.016+.039*t**3);
+  }
+  lens.setAttribute('color',shades);
+  const glass=new T.MeshStandardMaterial({vertexColors:true,roughness:.28});
   // Sweep each strand along a bent, tapered cross-section.
   const hairFinish=new T.MeshStandardMaterial({vertexColors:true,roughness:.47});
   function lock(color,x,y,z,w,h,d,slant,bend,lift=0,tip=0){
@@ -60,7 +69,7 @@ function buildChasen({T,scene,ball,group,tube,mesh,sphere}){
     lock(0xa76e50,s*.893,.11,-.186,.178,1.046,.206,-s*.134,s*.161,.382,.117);
     // Curved headphone pads, inset rings, illuminated C insignia.
     const cup=group(head,s*.97,-.087,.215);
-    cup.rotation.y=-s*.18;
+    cup.rotation.y=-s*.39;
     cup.rotation.z=-s*.1;
     ball(cup,ink,0,0,0,.239,.463,.428);
     ball(cup,white,s*.128,0,0,.208,.449,.40);
@@ -75,20 +84,23 @@ function buildChasen({T,scene,ball,group,tube,mesh,sphere}){
     // Tilt the eye sockets to sit on the rounded cheeks.
     const eye=group(head,.378*s,-.173,.928);
     eye.rotation.y=s*.355;
+    eye.name=s<0?'left-eye':'right-eye';
     eyes.push(eye);
-    ball(eye,ink,0,.018,0,.205,.285,.044);
-    ball(eye,white,0,-.009,.011,.201,.262,.054);
-    ball(eye,0x371d20,-s*.014,-.009,.038,.153,.239,.055);
-    ball(eye,0x6e3927,-s*.014,-.083,.063,.138,.152,.031);
+    ball(eye,ink,0,.018,0,.223,.28,.044);
+    ball(eye,white,0,-.009,.011,.22,.259,.054);
+    mesh(eye,lens,glass,-s*.014,-.009,.038).scale.set(.164,.239,.065);
     ball(eye,0x391d1c,-s*.014,.014,.085,.082,.158,.021);
     ball(eye,0x2dabae,.019,-.181,.076,.066,.055,.02);
     ball(eye,light,.019,-.182,.09,.041,.034,.012);
-    ball(eye,sparkle,-.032,.127,.105,.055,.06,.017);
-    ball(eye,sparkle,-.068,-.111,.107,.017);
+    ball(eye,sparkle,-.042,.115,.109,.051,.055,.017);
+    ball(eye,sparkle,-.077,-.111,.107,.017);
+    ball(eye,sparkle,.042,.082,.111,.015);
     ball(eye,sparkle,.031,-.188,.101,.012);
     ball(eye,ink,s*.131,.222,.019,.019,.087,.023).rotation.z=-s*1.064;
     ball(eye,ink,s*.179,.17,.021,.018,.076,.026).rotation.z=-s*.844;
-    ball(head,brown,s*.397,.214,.868,.125,.016,.019).rotation.z=-s*.074;
+    const brow=mesh(head,new T.TorusGeometry(.225,.014,6,20,1.17),brown,s*.391,.061,.852);
+    brow.rotation.y=s*.42;
+    brow.rotation.z=.98;
     const blush=group(head,s*.598,-.38,.759);
     blush.rotation.y=s*.668;
     ball(blush,0xffac9c,0,0,0,.124,.061,.029);
@@ -98,6 +110,7 @@ function buildChasen({T,scene,ball,group,tube,mesh,sphere}){
     ball(body,0xe8dfec,s*.239,.451,.494,.034,.385,.025).rotation.z=-s*.14;
     ball(body,white,s*.235,.563,.522,.021,.214,.019).rotation.z=-s*.16;
     ball(body,rose,s*.21,.355,.53,.024,.055,.024);
+    ball(body,white,s*.207,.449,.517,.016,.327,.018).rotation.z=-s*.12;
     const arm=group(body,s*.459,.661,.115);
     arm.rotation.order='ZXY';
     arm.rotation.x=-.71;
@@ -109,15 +122,16 @@ function buildChasen({T,scene,ball,group,tube,mesh,sphere}){
     ball(arm,skin,0,-.707,0,.149,.185,.149);
     ball(arm,skin,-s*.127,-.668,.046,.079,.102,.081);
     for(let i=-1;i<=1;i++)ball(arm,skin,i*.068,-.785,.049,.048,.104,.081);
-    const leg=group(person,s*.242,.814,.47);
+    const leg=group(person,s*.222,.814,.47);
     feet.push(leg);
-    ball(leg,0x534771,0,-.028,.084,.223,.226,.352);
-    tube(leg,white,0,-.232,.299,.151,.27);
-    tube(leg,mint,0,-.22,.299,.157,.055);
+    ball(leg,0x524861,0,-.028,.055,.224,.226,.329);
+    ball(leg,skin,0,-.077,.279,.194,.207,.17);
+    tube(leg,white,0,-.232,.299,.151,.22);
+    tube(leg,0xf3dfed,0,-.164,.299,.155,.044);
     ball(leg,rose,0,-.399,.434,.217,.161,.313);
     ball(leg,white,0,-.48,.44,.225,.108,.32);
     ball(leg,white,0,-.39,.59,.202,.123,.185);
-    for(let i=0;i<3;i++)ball(leg,rose,0,-.266-.014*i,.475+.054*i,.144,.024,.019);
+    for(let i=0;i<3;i++)ball(leg,rose,0,-.226-.022*i,.475+.064*i,.142,.021,.019);
     const logo=mesh(leg,new T.TorusGeometry(.058,.016,8,22,Math.PI*1.52),mint,.217*s,-.4,.427);
     logo.rotation.y=Math.PI/2;
     logo.rotation.x=.77;
@@ -127,8 +141,8 @@ function buildChasen({T,scene,ball,group,tube,mesh,sphere}){
   lock(0xb88661,.027,1.089,.446,.334,.95,.236,.82,.133,.251);
   lock(0xac7757,-.17,1.029,.477,.338,1.171,.203,-.432,-.204,.318);
   lock(caramel,-.148,1.11,.514,.303,1.025,.202,.851,-.013,.302);
-  lock(0xb98258,-.07,1.085,.566,.27,.84,.195,.537,-.134,.431);
-  lock(0xba8460,-.16,1.079,.552,.292,1.156,.175,.352,-.206,.479);
+  lock(0xb98258,-.07,1.085,.566,.27,.786,.195,.364,-.164,.431);
+  lock(0xba8460,-.16,1.079,.552,.325,1.147,.175,.285,-.122,.479);
   lock(0xcf976d,-.062,1.127,.587,.155,.603,.113,-.098,-.146,.385);
   lock(0xc78c64,-.486,.842,.727,.119,.749,.08,.009,-.11,.193);
   lock(0xd1956a,.023,1.039,.595,.077,.684,.084,.498,-.06,.327);
@@ -145,27 +159,28 @@ function buildChasen({T,scene,ball,group,tube,mesh,sphere}){
   pin.rotation.y=Math.PI/2;
   for(let i=0;i<3;i++){
     const a=i*2*Math.PI/3;
-    ball(clip,rose,.16*Math.cos(a),.16*Math.sin(a),0,.033);
-    ball(clip,rose,-.08*Math.cos(a),-.08*Math.sin(a),0,.032,.158,.034).rotation.z=a;
+    ball(clip,rose,.15*Math.cos(a),.15*Math.sin(a),0,.029);
+    ball(clip,rose,-.08*Math.cos(a),-.08*Math.sin(a),0,.028,.151,.03).rotation.z=a;
   }
   const initial=mesh(body,new T.TorusGeometry(.064,.013,8,24,Math.PI*1.52),mint,.373,.477,.455);
   initial.rotation.z=.75;
-  mesh(head,new T.TorusGeometry(.092,.012,8,20,1.98),0x74372a,0,-.358,.91).rotation.z=3.82;
+  mesh(head,new T.TorusGeometry(.092,.012,8,20,1.98),0x74372a,0,-.36,.913).rotation.z=3.82;
 
   function pose(seconds,look,wave,dance,blink){
     const sway=Math.sin(seconds*2);
-    head.rotation.y=-.09+look.x*.33;
-    head.rotation.x=-.43+look.y*.19+.026*sway;
-    head.rotation.z=.24+.036*sway+dance*.095;
+    // The neck only turns and nods. Keep both eyes level in the resting pose.
+    head.rotation.y=look.x*.18;
+    head.rotation.x=-.46+look.y*.15+.014*sway+.055*dance;
     body.position.y=.76+.021*sway+Math.abs(dance)*.092;
-    body.rotation.z=dance*.056;
+
     eyes.forEach(eye=>eye.scale.y=1-.93*blink);
-    arms[0].rotation.z=-.43-wave*(1.76+.27*Math.sin(seconds*13))-dance*.16;
-    arms[0].rotation.x=-.71+wave*.33;
+    arms[0].rotation.z=.275-wave*(2.44+.27*Math.sin(seconds*13))-dance*.10;
+    arms[0].rotation.x=-.94+wave*.56;
     arms[0].position.x=-.459-wave*.19;
-    arms[1].rotation.z=-.245+dance*.13;
-    arms[1].rotation.x=-.912;
-    feet.forEach((leg,i)=>leg.rotation.x=(i===0?-.57:.035)+(i===0?1:-1)*(.095*Math.sin(seconds*3.2)+dance*.22));
+    arms[1].rotation.z=-.275+dance*.10;
+    arms[1].rotation.x=-.94;
+    feet.forEach((leg,i)=>leg.rotation.x=-.08+(i===0?1:-1)*(.072*Math.sin(seconds*3.2)+dance*.22));
   }
+  pose(0,{x:0,y:0},0,0,0);
   return {person,pose};
 }

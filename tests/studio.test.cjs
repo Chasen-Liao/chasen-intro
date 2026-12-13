@@ -86,3 +86,28 @@ test('radio requires a gesture and stops scheduling music when the tab is hidden
   assert.equal(pending.size, 0);
   assert.deepEqual(changes, [true, false]);
 });
+
+test('Chasen keeps both eyes level while idle, waving, blinking and dancing', () => {
+  const vm = require('node:vm');
+  const T = vm.runInNewContext(read('docs/studio/three.min.js') + '\nTHREE', { AbortController, console });
+  const build = vm.runInNewContext(read('docs/studio/chasen.js') + '\nbuildChasen');
+  // The real Three.js transform hierarchy works without a browser or GPU.
+  function group(parent, x, y, z) {
+    const node = new T.Group();
+    node.position.set(x, y, z);
+    parent.add(node);
+    return node;
+  }
+  const shape = (parent, color, x, y, z) => group(parent, x, y, z);
+  const { person, pose } = build({
+    T, scene: new T.Scene(), sphere: new T.SphereGeometry(), group,
+    ball: shape, tube: shape, mesh: (parent, geometry, ...args) => shape(parent, ...args)
+  });
+  const eye = name => person.getObjectByName(name).getWorldPosition(new T.Vector3());
+  for (const [time, wave, dance, blink] of [[0,0,0,0], [1,1,0,0], [2,0,1,1], [3,0,-1,0]]) {
+    pose(time, { x: 0, y: 0 }, wave, dance, blink);
+    const left = eye('left-eye'), right = eye('right-eye');
+    assert.ok(Math.abs(left.y - right.y) < 1e-6);
+    assert.ok(left.distanceTo(right) > .5);
+  }
+});
