@@ -38,3 +38,51 @@ test('the orbit contains every project from the studio computer', () => {
     assert.ok(orbit.includes(link), link);
   }
 });
+
+test('radio requires a gesture and stops scheduling music when the tab is hidden', () => {
+  const vm = require('node:vm');
+  const events = {};
+  const pending = new Set();
+  const changes = [];
+  let notes = 0;
+  class AudioContext {
+    currentTime = 0;
+    resume() {}
+    createGain() {
+      return {
+        gain: { setValueAtTime() {}, linearRampToValueAtTime() {},
+          exponentialRampToValueAtTime() {}, setTargetAtTime() {} },
+        connect() {}, disconnect() {}
+      };
+    }
+    createOscillator() {
+      return { frequency: {}, connect: gain => gain, start: () => notes++, stop() {} };
+    }
+  }
+  const listen = (event, fn) => { events[event] = fn; };
+  const document = { hidden: false, addEventListener: listen };
+  const context = {
+    window: { AudioContext, addEventListener: listen }, document,
+    setTimeout(fn, delay) {
+      if (delay < 1000) return fn();
+      pending.add(fn);
+      return fn;
+    },
+    clearTimeout: fn => pending.delete(fn)
+  };
+  const radio = vm.runInNewContext(read('docs/studio/interactions.js') + '\ncreateRadio', context);
+  const button = { hidden: true, setAttribute(name, value) { this[name] = value; } };
+  radio(button, playing => changes.push(playing));
+  assert.equal(notes, 0);
+  assert.equal(button.hidden, false);
+  button.onclick();
+  assert.ok(notes > 0);
+  assert.equal(pending.size, 1);
+  document.hidden = true;
+  events.visibilitychange();
+  document.hidden = false;
+  events.visibilitychange();
+  assert.equal(button['aria-pressed'], 'false');
+  assert.equal(pending.size, 0);
+  assert.deepEqual(changes, [true, false]);
+});

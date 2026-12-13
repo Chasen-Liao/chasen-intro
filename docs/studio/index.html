@@ -19,12 +19,23 @@
   <div id="room" aria-label="互动工作室">
     <img id="fallback" src="room.webp" alt="夕阳下的工作室，有书架、电脑和戴耳机的 Chasen">
     <div id="pins"></div>
+    <div id="symbols" aria-hidden="true"></div>
   </div>
   <noscript><a href="../../index.html#about">回到个人主页查看介绍和项目 →</a></noscript>
   <div class="menu">
     <button data-open="work"><b>01</b>电脑 · 项目</button>
     <button data-open="notes"><b>02</b>书架 · 文章</button>
     <button data-open="about"><b>03</b>角色 · 关于我</button>
+    <div class="toys">
+      <button id="pet" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10 3 3l7 4h4l7-4-1 7c6 14-22 14-16 0Z"/><path d="M8 12v1m8-1v1m-5 2 1 1 1-1"/></svg>
+        摸摸猫
+      </button>
+      <button id="music" hidden aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V6l11-3v12M9 10l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg>
+        <span>播放音乐</span>
+      </button>
+    </div>
   </div>
 </main>
 <footer>
@@ -71,5 +82,7 @@
   <a href="../../index.html#contact">其他联系方式</a>
 </template>
 <script src="three.min.js"></script>
+<script src="interactions.js"></script>
+<script src="chasen.js"></script>
 <script src="studio.js"></script>
 </html>

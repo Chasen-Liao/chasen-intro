@@ -84,3 +84,18 @@ body.night{background:radial-gradient(ellipse at 70% 50%,#854a79,transparent 55%
  header img{width:26px}
 }
 @media(max-width:360px){header img{display:none}}
+.toys{display:flex;gap:10px;margin-top:20px}
+.toys button:not([hidden]){display:inline-flex;align-items:center;justify-content:center;flex-direction:row;gap:8px;padding:0 15px;min-height:44px;border-radius:30px;font-size:14px;border:1px solid #58364e44;background:#fff3d860}
+.toys svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.night .toys button{background:#ffffff10;border-color:#ffffff55}
+.toys button[aria-pressed=true],.toys button:hover{color:white;background:#97384c}
+.night .toys button[aria-pressed=true],.night .toys button:hover{background:#ffbf7a;color:#34234a}
+#symbols span{position:absolute;pointer-events:none;animation:float 1.28s ease-out both;font-size:28px;color:#fb406a;text-shadow:0 1px 2px #fff9;z-index:2}
+.night #symbols span{color:#ffcf78}
+@keyframes float{0%{opacity:0;transform:scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--drift),-90px) rotate(16deg)}}
+@media(max-width:850px){
+ .menu{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;margin:0 5vw;row-gap:16px}
+ .toys{grid-column:1/-1;margin:0}
+ .toys button:not([hidden]){font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){#symbols span{animation:none}}

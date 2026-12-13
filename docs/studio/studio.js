@@ -196,8 +196,13 @@ function buildStudio(T){
     }
   }
   plant(shelf,-.74,3.56,0,.65);
-  box(shelf,teal,.68,3.84,0,.92,.56,.48,.09);
-  for(const x of [.48,.89]) ball(shelf,dark,x,3.84,.23,.16,.16,.035);
+  const radio=group(shelf,.68,3.84,0);
+  box(radio,teal,0,0,0,.92,.56,.48,.09);
+  for(const x of [-.21,.21]){
+    ball(radio,dark,x,0,.23,.16,.16,.035);
+    ball(radio,honey,x,0,.265,.063,.063,.016);
+  }
+  box(radio,cream,0,.32,0,.42,.08,.13,.04);
   plant(shelf,.8,2.71,0,.38);
   box(shelf,cream,-.72,1.26,.12,.93,.46,.56,.03);
   box(shelf,wood,-.72,1.28,.41,.3,.055,.03);
@@ -267,47 +272,7 @@ function buildStudio(T){
   patch(scene,-.95,.08,1.36,1.91,1.62);
   patch(scene,-2.83,.007,1.6,2.5,3.15);
   patch(scene,0,.005,.93,5.6,4.65);
-  // Headphones, bangs and pink hair clip echo the portfolio avatar.
-  const person=group(scene,1.04,0,.6);
-  person.rotation.y=.18;
-  const hair=0x87462a,skin=0xffcba1;
-  tube(person,wood,0,.38,0,.48,.69,.42);
-  tube(person,pink,0,.71,0,.67,.25);
-  ball(person,cream,0,1.15,0,.5,.62,.4);
-  ball(person,pink,0,1.13,.12,.38,.51,.36);
-  ball(person,hair,0,2.12,-.1,.91,.92,.8);
-  ball(person,skin,0,2.04,.22,.808,.74,.68);
-  ball(person,hair,0,2.61,.16,.82,.46,.66);
-  for(let i=-1;i<2;i++){
-    ball(person,hair,i*.35,2.57,.69,.285,.39,.14).rotation.z=.68;
-  }
-  const band=mesh(person,new T.TorusGeometry(.93,.079,10,40,Math.PI),cream,0,2.21,0);
-  band.rotation.x=-.16;
-  const eyes=[];
-  for(const s of [-1,1]){
-    ball(person,hair,.73*s,2.05,.33,.175,.58,.28);
-    const eye=group(person,.311*s,2.015,.83);
-    eyes.push(eye);
-    ball(eye,dark,0,0,0,.1,.15,.057);
-    ball(eye,0x70514d,0,-.048,.041,.076,.079,.02);
-    ball(eye,cream,.024,.049,.051,.034);
-    ball(eye,cream,-.025,-.067,.062,.014);
-    box(person,cream,s*.11,1.33,.45,.029,.248,.031,.012).rotation.z=.11*s;
-    ball(person,honey,s*.128,1.214,.456,.031);
-    ball(person,0xf58c80,.5*s,1.856,.738,.093,.04,.04);
-    ball(person,dark,.86*s,2.12,.04,.213,.405,.358);
-    ball(person,cream,.965*s,2.12,.04,.178,.372,.31);
-    ball(person,teal,1.093*s,2.12,.04,.079,.231,.21);
-    const logo=mesh(person,new T.TorusGeometry(.123,.021,6,23,Math.PI*1.53),cream,1.165*s,2.12,.04);
-    logo.rotation.y=s*Math.PI/2;
-    logo.rotation.x=s*.74;
-    ball(person,cream,.44*s,1.16,.23,.187,.4,.19).rotation.x=-.47;
-    ball(person,skin,.45*s,.91,.433,.144);
-    ball(person,0x595080,.231*s,.74,.514,.211,.209,.352);
-    ball(person,cream,.231*s,.48,.79,.201,.227,.238);
-  }
-  box(person,pink,.56,2.46,.76,.29,.09,.08,.04).rotation.z=.42;
-  mesh(person,new T.TorusGeometry(.091,.016,8,16,2.58),dark,0,1.868,.891).rotation.z=3.43;
+  const {person,pose}=buildChasen({T,scene,ball,group,tube,mesh,sphere});
   // Reading nook
   const couch=group(scene,-2.86,0,1.7);
   couch.rotation.y=1.39;
@@ -348,8 +313,38 @@ function buildStudio(T){
     }
   }
 
+  // Moving meshes must not receive their own baked shadows.
+  for(const moving of [cat,person,radio]) moving.traverse(part=>{part.receiveShadow=false});
+  // The window is behind the frame. Keep the meteor in the same depth plane.
+  const streak=new T.MeshBasicMaterial({color:0xfffccc,transparent:true,depthWrite:false});
+  const meteor=group(scene,0,0,-2.846);
+  meteor.visible=false;
+  meteor.rotation.z=.43;
+  ball(meteor,streak,0,0,0,.036);
+  ball(meteor,streak,.31,0,0,.34,.012,.001);
+  const steam=Array.from({length:7},()=>{
+    const vapor=new T.MeshBasicMaterial({map:fade,color:0xfff5e5,transparent:true,depthWrite:false});
+    const puff=patch(desk,1.83,1.89,.33,.16,.26,vapor);
+    puff.visible=false;
+    return puff;
+  });
+  function atmosphere(t){
+    const phase=t%8;
+    meteor.visible=phase<1.3&&light.intensity>0;
+    if(meteor.visible){
+      meteor.position.set(2.54-phase*2.73,4.24-phase*1.15,-2.846);
+      streak.opacity=Math.sin(Math.PI*phase/1.3);
+    }
+    steam.forEach((puff,i)=>{
+      const fraction=(t*.57+i/steam.length)%1;
+      puff.visible=t>0;
+      puff.quaternion.copy(camera.quaternion);
+      puff.position.set(1.83+Math.sin(fraction*7+t)*.078,1.89+fraction*.83,.33);
+      puff.material.opacity=Math.sin(fraction*Math.PI)*.42;
+    });
+  }
   const objects={work:desk,notes:shelf,about:person};
-  const points={work:[.16,2.79,-2],notes:[-2.84,2.4,-1.25],about:[1.94,3.14,.68]};
+  const points={work:[.16,2.79,-2],notes:[-2.84,2.4,-1.25],about:[2.58,3.31,.66]};
   const pins={};
   for(const [id,pos] of Object.entries(points)){
     const pin=document.createElement('button');
@@ -369,12 +364,13 @@ function buildStudio(T){
   const center=new T.Vector3(0,2,0);
   let angle=.58,zoom=1,width,height,animation,restore=angle;
   const target=center.clone();
-  function render(){
+  function render(viewChanged=true){
     camera.position.set(Math.sin(angle)*17,10.4,Math.cos(angle)*17).add(target);
     camera.lookAt(target);
     camera.zoom=zoom;
     camera.updateProjectionMatrix();
     renderer.render(scene,camera);
+    if(!viewChanged)return;
     for(const {pin,point} of Object.values(pins)){
       const p=point.clone().project(camera);
       pin.style.left=(p.x+1)*50+'%';
@@ -406,32 +402,24 @@ function buildStudio(T){
     }
     animation=requestAnimationFrame(tick);
   }
+  const motions=animateStudio({T,room,pose,cat,radio,atmosphere,render,camera,dialog});
   focusRoom=id=>{
+    motions.focus(id);
     if(id) restore=angle;
     document.querySelector('#pins').hidden=!!id;
-    if(points[id]) move(new T.Vector3(...points[id]),{notes:1.1,work:.16,about:.35}[id],1.65);
+    if(points[id]) move(id==='about'?new T.Vector3(1.16,2.11,.89):new T.Vector3(...points[id]),{notes:1.1,work:.16,about:.35}[id],1.65);
     else move(center,restore,1);
   };
   document.querySelector('#controls').hidden=false;
   reset.onclick=()=>move(center,.58,1);
-  // Blink briefly without keeping a render loop running while the room is idle.
-  const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
-  function blink(){
-    if(document.hidden || reduceMotion.matches || drag) return;
-    eyes.forEach(eye=>eye.scale.y=.09);
-    render();
-    setTimeout(()=>{
-      eyes.forEach(eye=>eye.scale.y=1);
-      render();
-    },145);
-  }
-  setInterval(blink,5100);
   const ray=new T.Raycaster();
   function pick(e){
     const rect=canvas.getBoundingClientRect();
     ray.setFromCamera(new T.Vector2((e.clientX-rect.left)/width*2-1,1-(e.clientY-rect.top)/height*2),camera);
     let hit=ray.intersectObjects(scene.children,true)[0]?.object;
     while(hit){
+      if(hit===cat||hit===couch) return 'pet';
+      if(hit===radio&&!document.querySelector('#music').hidden) return 'music';
       if(hit===lamp) return 'lamp';
       if(hit===print) return 'orbit';
       if(hit===table) return 'notes';
@@ -451,9 +439,10 @@ function buildStudio(T){
     if(!drag){
       if(e.target!==canvas) return;
       const hovered=pick(e);
+      motions.hover(hovered);
       canvas.style.cursor=hovered?'pointer':'grab';
       for(const [id,{pin}] of Object.entries(pins)) pin.classList.toggle('active',id===hovered);
-      canvas.title=hovered==='lamp'?switchLight.textContent:hovered==='orbit'?'探索项目轨道':titles[hovered]||'';
+      canvas.title=titles[hovered]||({lamp:switchLight.textContent,orbit:'探索项目轨道',pet:'摸摸猫',music:document.querySelector('#music span').textContent})[hovered]||'';
       return;
     }
     if(e.pointerId!==drag.id)return;
@@ -471,7 +460,7 @@ function buildStudio(T){
     if(e.pointerId!==drag?.id)return;
     const id=!drag.moved&&e.target===canvas&&pick(e);
     drag=null;
-    if(id==='lamp') switchLight.click();
+    if(['lamp','music','pet'].includes(id)) document.getElementById(id).click();
     else if(id==='orbit') document.querySelector('.orbit').click();
     else if(id)openItem(id);
   };
