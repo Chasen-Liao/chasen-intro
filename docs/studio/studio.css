@@ -99,3 +99,7 @@ body.night{background:radial-gradient(ellipse at 70% 50%,#854a79,transparent 55%
  .toys button:not([hidden]){font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){#symbols span{animation:none}}
+#content a.figure{border:0;padding:0;justify-content:center;position:relative;background:radial-gradient(ellipse,#ffc49a66,transparent 74%)}
+#content .figure img{height:clamp(130px,27svh,246px);width:auto;object-fit:contain;filter:drop-shadow(0 6px 5px #64321c24)}
+#content a.figure:after{position:absolute;right:0;bottom:0;font-size:16px}
+#content a.figure:hover{translate:none}

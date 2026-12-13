@@ -2,6 +2,8 @@
 
 直接用浏览器打开 `index.html`，或者从仓库根目录运行 `python3 -m http.server 8000` 后访问 `/docs/studio/`。页面不需要构建。电脑、书架、角色对应的内容来自 HTML 模板，场景和镜头在 `studio.js` 中绘制，`chasen.js` 管理角色建模和姿态，`interactions.js` 管理动作和音乐。房间海报与页脚都通往 `../orbit/`。
 
+`figure.png` 是以原站头像为参考生成的透明手办图，打开个人介绍时才加载。点击图片可查看原图。房间里的角色由 `chasen.js` 实时绘制，保留转头、挥手和音乐互动。
+
 ## 验证
 
 从仓库根目录运行 `node --test tests/studio.test.cjs` 检查链接和内容。浏览器中还可以逐项检查以下交互。
